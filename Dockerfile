@@ -1,6 +1,6 @@
 # ---------- Build stage ----------
 # JDK base image (needed to compile Java code)
-FROM eclipse-temurin:21-jdk-alpine AS build
+FROM eclipse-temurin:25-jdk-alpine AS build
 WORKDIR /app
 
 # Copy the pom first (dependencies list) — separate layer for better caching
@@ -13,7 +13,7 @@ RUN apk add --no-cache maven && mvn clean package -DskipTests
 
 # ---------- Runtime stage ----------
 # JRE-only base image (smaller and safer than JDK)
-FROM eclipse-temurin:21-jre-alpine
+FROM eclipse-temurin:25-jre-alpine
 WORKDIR /app
 
 # Upgrade Alpine packages to fix OpenSSL CVE-2026-124709
