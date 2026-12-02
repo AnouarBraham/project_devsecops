@@ -17,6 +17,9 @@ jobs:
         with:
           # fetch-depth: 0 = clone the full git history (not just the latest commit).
           # This lets Gitleaks look at older commits when it needs to (e.g. on pull requests).
+                    # This lets Gitleaks look at older commits when it needs to (e.g. on pull requests).
+          # This lets Gitleaks look at older commits when it needs to (e.g. on pull requests).
+
           fetch-depth: 0
 
       - name: Run Gitleaks scan
